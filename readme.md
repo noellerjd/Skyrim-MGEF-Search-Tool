@@ -1,6 +1,6 @@
-# Skyrim - Constellations Mod Pack Magical Effect Search Tool
+# Skyrim - Mod Pack Magical Effect Search Tool
 
-This is just a simple tool I built in order to get a better idea of what type of enchantments exist in the modpack, since understandibly, there isn't anything as comprehensive as UESP for this.
+This is just a simple tool I built in order to get a better idea of what type of enchantments exist in the Constellations modpack, since understandibly, there isn't anything as comprehensive as UESP for Constellations.
 
 # Getting started
 
