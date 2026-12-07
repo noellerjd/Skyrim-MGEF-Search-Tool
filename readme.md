@@ -61,7 +61,7 @@ You will need to have Python installed in order to generate the wiki yourself. T
 
 The python script will look for the two CSV files under the Codex/ folder relative to where the python script itself is located. It will then take the information from these files, convert it into JSON (my goat), and insert it into the wiki_template.html file.
 
-The resulting index.html file can be found under the docs folder and can be opened in whichever browser you prefer. (You should can just double click it or right-click and open with whichever browser).
+The resulting index.html file can be found under the docs folder and can be opened in whichever browser you prefer. (You can just double click it or right-click and open with whichever browser).
 
 ## Using a different directory (Optional)
 
@@ -116,6 +116,11 @@ Or if you chose two enchantments:
 `playerenchantobject <Equipment Form ID> <MGEF Form ID 1> <MGEF Form ID 2>`
 
 From here you can manually copy it, unless you have a mod that allows you to paste into the skyrim console like ConsolePlusPlus
+
+You can also save it as a file that can be run by placing it in your Skyrim game folder and using:
+`run bat <filename>`
+
+By default this is titled codex_test.
 
 # Notes worth mentioning
 
