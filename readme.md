@@ -2,6 +2,8 @@
 
 This is just a simple tool I built in order to get a better idea of what type of enchantments exist in the Constellations modpack, since understandibly, there isn't anything as comprehensive as UESP for Constellations.
 
+NOTE: The site linked in the description is for demostration purposes, and may not work for your specific game.
+
 # Getting started
 
 Download the repo and place it in a folder somewhere.
