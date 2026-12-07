@@ -4,6 +4,14 @@ This is just a simple tool I built in order to get a better idea of what type of
 
 NOTE: The site linked in the description is for demostration purposes, and may not work for your specific game.
 
+# What does it do?
+
+This tool generates an html file that provides an easy to use GUI that allows the user to search through all the enchantments and magical effects in the user's skyrim modpack.
+
+The tool is easy to use, but requires SSEEdit to collect the CSV files needed to show all of these effects/enchantments.
+
+Python is also required to be installed in order to run this.
+
 # Getting started
 
 Download the repo and place it in a folder somewhere.
