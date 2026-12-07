@@ -122,6 +122,9 @@
         gap: 12px;
         margin: 12px 0;
       }
+      .filters > div:last-child {
+        grid-column: 1 / -1;
+      }
       .result {
         display: block;
         width: 100%;
@@ -266,10 +269,18 @@
               <label for="mode">Category</label
               ><select id="mode">
                 <option value="all">All magic effects</option>
-                <option value="existing" selected>Used in enchantments</option>
-                <option value="experimental">No enchantment reference</option>
                 <option value="passive">Passive candidates</option>
                 <option value="weapon">Weapon candidates</option>
+              </select>
+            </div>
+            <div>
+              <label for="references">Enchantment references</label>
+              <select id="references">
+                <option value="all">All effects</option>
+                <option value="existing" selected>
+                  Has enchantment references
+                </option>
+                <option value="experimental">No enchantment references</option>
               </select>
             </div>
             <div>
@@ -406,7 +417,9 @@
             .toLowerCase()
             .split(/\s+/)
             .filter(Boolean),
-          mode = $("mode").value;
+          mode = $("mode").value,
+          references = $("references").value;
+
         filtered = effects.filter((e) => {
           const linked = refs.has(e.form_id.toUpperCase());
           return (
@@ -414,9 +427,10 @@
             (!$("plugin").value || e.source_plugin === $("plugin").value) &&
             (!$("casting").value || e.casting_type === $("casting").value) &&
             (!$("delivery").value || e.delivery === $("delivery").value) &&
+            (references === "all" ||
+              (references === "existing" && linked) ||
+              (references === "experimental" && !linked)) &&
             (mode === "all" ||
-              (mode === "existing" && linked) ||
-              (mode === "experimental" && !linked) ||
               (mode === "passive" &&
                 e.casting_type === "Constant Effect" &&
                 e.delivery === "Self") ||
@@ -526,7 +540,14 @@
         $("slot1").disabled = $("slot2").disabled = !selected;
         $("status").textContent = "";
       }
-      for (const id of ["search", "mode", "plugin", "casting", "delivery"])
+      for (const id of [
+        "search",
+        "mode",
+        "references",
+        "plugin",
+        "casting",
+        "delivery",
+      ])
         $(id).addEventListener(id === "search" ? "input" : "change", search);
       for (const id of ["base", "first", "second"])
         $(id).addEventListener("input", update);

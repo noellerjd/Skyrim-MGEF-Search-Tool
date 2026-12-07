@@ -122,6 +122,9 @@
         gap: 12px;
         margin: 12px 0;
       }
+      .filters > div:last-child {
+        grid-column: 1 / -1;
+      }
       .result {
         display: block;
         width: 100%;
@@ -248,28 +251,36 @@
     </header>
     <main>
       <p class="notice">
-        Form IDs reflect the exported load order. If your plugins differ it is
-        recommended to regenerate the Codex and replace the CSV files. Existing
-        enchantment references may differ.
+        Form IDs reflect the exported load order. If your plugins differ,
+        regenerate the Codex. Existing enchantment references do not guarantee
+        an effect is safe for custom equipment.
       </p>
       <div class="layout">
         <section class="panel">
           <h2>Browse magic effects</h2>
-          <label for="search">Search names, descriptions, IDs or plugins</label>
-          <input
+          <label for="search">Search names, descriptions, IDs or plugins</label
+          ><input
             id="search"
             type="search"
             placeholder="e.g. shadow, muffle, Summermyst"
           />
           <div class="filters">
             <div>
-              <label for="mode">Category</label>
-              <select id="mode">
+              <label for="mode">Category</label
+              ><select id="mode">
                 <option value="all">All magic effects</option>
-                <option value="existing" selected>Used in enchantments</option>
-                <option value="experimental">No enchantment reference</option>
                 <option value="passive">Passive candidates</option>
                 <option value="weapon">Weapon candidates</option>
+              </select>
+            </div>
+            <div>
+              <label for="references">Enchantment references</label>
+              <select id="references">
+                <option value="all">All effects</option>
+                <option value="existing" selected>
+                  Has enchantment references
+                </option>
+                <option value="experimental">No enchantment references</option>
               </select>
             </div>
             <div>
@@ -279,14 +290,14 @@
               </select>
             </div>
             <div>
-              <label for="casting">Casting type</label>
-              <select id="casting">
+              <label for="casting">Casting type</label
+              ><select id="casting">
                 <option value="">All casting types</option>
               </select>
             </div>
             <div>
-              <label for="delivery">Delivery</label>
-              <select id="delivery">
+              <label for="delivery">Delivery</label
+              ><select id="delivery">
                 <option value="">All delivery types</option>
               </select>
             </div>
@@ -294,9 +305,8 @@
           <div id="count" aria-live="polite" class="muted"></div>
           <div id="results"></div>
           <div class="pagination">
-            <button id="prev">Previous</button>
-            <span id="page"></span>
-            <button id="next">Next</button>
+            <button id="prev">Previous</button><span id="page"></span
+            ><button id="next">Next</button>
           </div>
         </section>
         <section class="panel detail" id="detail">
@@ -306,14 +316,14 @@
             style="border: 0; border-top: 1px solid var(--line); margin: 20px 0"
           />
           <h2>Console command builder</h2>
-          <label for="base">Base equipment Form ID</label>
-          <input id="base" placeholder="e.g. 0001397E" maxlength="10" />
+          <label for="base">Base equipment Form ID</label
+          ><input id="base" placeholder="e.g. 0001397E" maxlength="10" />
           <div class="buttons">
-            <button id="slot1">Use selected as effect 1</button>
-            <button id="slot2">Use selected as effect 2</button>
+            <button id="slot1">Use selected as effect 1</button
+            ><button id="slot2">Use selected as effect 2</button>
           </div>
-          <label for="first">Magic effect 1</label>
-          <input id="first" maxlength="10" /><label for="second"
+          <label for="first">Magic effect 1</label
+          ><input id="first" maxlength="10" /><label for="second"
             >Magic effect 2 (optional)</label
           ><input id="second" maxlength="10" /><code class="cmd" id="command"
             >Enter a base item and effect.</code
@@ -324,11 +334,11 @@
           </div>
           <small id="status" role="status"></small>
           <p class="notice">
-            I would recommend using a separate hard save when running this.
-            Magnitudes in the reference table are original ENCH values, but not
-            guaranteed console-generated values. My understanding is that the
-            values provided are based on your enchanting level when the command
-            is ran. Scripted and quest effects can behave unexpectedly.
+            Use a separate hard save. Magnitudes in the reference table are
+            original ENCH values, but not guaranteed console-generated values.
+            My understanding is that the values provided are based on your
+            enchanting level when the command is ran. Scripted and quest effects
+            can behave unexpectedly.
           </p>
         </section>
       </div>
@@ -127198,7 +127208,9 @@
             .toLowerCase()
             .split(/\s+/)
             .filter(Boolean),
-          mode = $("mode").value;
+          mode = $("mode").value,
+          references = $("references").value;
+
         filtered = effects.filter((e) => {
           const linked = refs.has(e.form_id.toUpperCase());
           return (
@@ -127206,9 +127218,10 @@
             (!$("plugin").value || e.source_plugin === $("plugin").value) &&
             (!$("casting").value || e.casting_type === $("casting").value) &&
             (!$("delivery").value || e.delivery === $("delivery").value) &&
+            (references === "all" ||
+              (references === "existing" && linked) ||
+              (references === "experimental" && !linked)) &&
             (mode === "all" ||
-              (mode === "existing" && linked) ||
-              (mode === "experimental" && !linked) ||
               (mode === "passive" &&
                 e.casting_type === "Constant Effect" &&
                 e.delivery === "Self") ||
@@ -127318,7 +127331,14 @@
         $("slot1").disabled = $("slot2").disabled = !selected;
         $("status").textContent = "";
       }
-      for (const id of ["search", "mode", "plugin", "casting", "delivery"])
+      for (const id of [
+        "search",
+        "mode",
+        "references",
+        "plugin",
+        "casting",
+        "delivery",
+      ])
         $(id).addEventListener(id === "search" ? "input" : "change", search);
       for (const id of ["base", "first", "second"])
         $(id).addEventListener("input", update);
