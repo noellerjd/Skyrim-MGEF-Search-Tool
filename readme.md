@@ -6,6 +6,8 @@ NOTE: The site linked in the description is for demostration purposes, and may n
 
 # What does it do?
 
+[Click here to access the demonstration](https://noellerjd.github.io/Constellations-MGEF-Search-Tool/)
+
 This tool generates an html file that provides an easy to use GUI that allows the user to search through all the enchantments and magical effects in the user's skyrim modpack.
 
 The tool is easy to use, but requires SSEEdit to collect the CSV files needed to show all of these effects/enchantments.
