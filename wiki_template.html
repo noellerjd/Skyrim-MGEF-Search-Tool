@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Constellations | Enchantment Codex</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #141719;
+        --panel: #202528;
+        --line: #394144;
+        --text: #e5e4dd;
+        --muted: #abb4b5;
+        --gold: #d9bc85;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1300px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        padding-top: 38px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+        color: var(--gold);
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 50px);
+      }
+      h2 {
+        font-size: 26px;
+      }
+      p {
+        margin: 8px 0 15px;
+      }
+      .eyebrow {
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      a {
+        color: var(--gold);
+      }
+      .stats {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        color: var(--muted);
+      }
+      .stats b {
+        color: var(--text);
+        font-size: 22px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 20px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 18px;
+        min-width: 0;
+      }
+      label {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--text);
+        background: #171b1d;
+        border: 1px solid #566063;
+        border-radius: 5px;
+        padding: 9px;
+        min-width: 0;
+      }
+      input,
+      select {
+        width: 100%;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--gold);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 12px 0;
+      }
+      .result {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        background: transparent;
+        padding: 11px 8px;
+        overflow-wrap: anywhere;
+      }
+      .result[aria-current="true"] {
+        background: #34352d;
+        border-left: 3px solid var(--gold);
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .detail {
+        position: sticky;
+        top: 12px;
+        align-self: start;
+        overflow-wrap: anywhere;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 125px 1fr;
+        gap: 7px;
+        margin: 16px 0;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+      }
+      code {
+        color: #ebd3a0;
+        overflow-wrap: anywhere;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      .scroll {
+        max-height: 300px;
+        overflow: auto;
+      }
+      .cmd {
+        display: block;
+        padding: 10px;
+        background: #141719;
+        border-radius: 5px;
+        margin: 10px 0;
+        white-space: pre-wrap;
+      }
+      .notice {
+        border-left: 2px solid var(--gold);
+        padding-left: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+      .primary {
+        background: #665338;
+        border-color: #a68b5e;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .detail {
+          position: static;
+        }
+        header,
+        main,
+        footer {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 420px) {
+        .filters {
+          grid-template-columns: 1fr;
+        }
+        dl {
+          grid-template-columns: 1fr;
+        }
+        dd {
+          margin-bottom: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">Skyrim • Constellations</div>
+      <h1>Enchantment Codex</h1>
+      <p>Explore the magic hidden in your load order.</p>
+      <div class="stats" id="stats"></div>
+    </header>
+    <main>
+      <p class="notice">
+        Form IDs reflect the exported load order. If your plugins differ,
+        regenerate the Codex. Existing enchantment references do not guarantee
+        an effect is safe for custom equipment.
+      </p>
+      <div class="layout">
+        <section class="panel">
+          <h2>Browse magic effects</h2>
+          <label for="search">Search names, descriptions, IDs or plugins</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="e.g. shadow, muffle, Summermyst"
+          />
+          <div class="filters">
+            <div>
+              <label for="mode">Category</label
+              ><select id="mode">
+                <option value="all">All magic effects</option>
+                <option value="existing" selected>Used in enchantments</option>
+                <option value="experimental">No enchantment reference</option>
+                <option value="passive">Passive candidates</option>
+                <option value="weapon">Weapon candidates</option>
+              </select>
+            </div>
+            <div>
+              <label for="plugin">Source plugin</label
+              ><select id="plugin">
+                <option value="">All plugins</option>
+              </select>
+            </div>
+            <div>
+              <label for="casting">Casting type</label
+              ><select id="casting">
+                <option value="">All casting types</option>
+              </select>
+            </div>
+            <div>
+              <label for="delivery">Delivery</label
+              ><select id="delivery">
+                <option value="">All delivery types</option>
+              </select>
+            </div>
+          </div>
+          <div id="count" aria-live="polite" class="muted"></div>
+          <div id="results"></div>
+          <div class="pagination">
+            <button id="prev">Previous</button><span id="page"></span
+            ><button id="next">Next</button>
+          </div>
+        </section>
+        <section class="panel detail" id="detail">
+          <h2>Effect details</h2>
+          <div id="record">Select an effect to inspect its details.</div>
+          <hr
+            style="border: 0; border-top: 1px solid var(--line); margin: 20px 0"
+          />
+          <h2>Console command builder</h2>
+          <label for="base">Base equipment Form ID</label
+          ><input id="base" placeholder="e.g. 0001397E" maxlength="10" />
+          <div class="buttons">
+            <button id="slot1">Use selected as effect 1</button
+            ><button id="slot2">Use selected as effect 2</button>
+          </div>
+          <label for="first">Magic effect 1</label
+          ><input id="first" maxlength="10" /><label for="second"
+            >Magic effect 2 (optional)</label
+          ><input id="second" maxlength="10" /><code class="cmd" id="command"
+            >Enter a base item and effect.</code
+          >
+          <div class="buttons">
+            <button class="primary" id="copy" disabled>Copy command</button
+            ><button id="bat" disabled>Save BAT file</button>
+          </div>
+          <small id="status" role="status"></small>
+          <p class="notice">
+            Use a separate hard save. Magnitudes in the reference table are
+            original ENCH values, but not guaranteed console-generated values.
+            My understanding is that the values provided are based on your
+            enchanting level when the command is ran. Scripted and quest effects
+            can behave unexpectedly.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      Generated from SSEEdit CSV exports. Unofficial community tool.
+      <a href="https://github.com/noellerjd/Constellations-MGEF-Search-Tool"
+        >Project repository</a
+      >.
+    </footer>
+    <script id="data" type="application/json">
+      __CODEX_DATA__
+    </script>
+    <script>
+      "use strict";
+      const { effects, enchantments } = JSON.parse(
+        document.getElementById("data").textContent,
+      );
+      const $ = (id) => document.getElementById(id);
+      const refs = new Map();
+      for (const r of enchantments) {
+        const id = r.mgef_id.toUpperCase();
+        if (!refs.has(id)) refs.set(id, []);
+        refs.get(id).push(r);
+      }
+      const byId = new Map(effects.map((e) => [e.form_id.toUpperCase(), e]));
+      const title = (e) => e.name || e.editor_id || e.form_id;
+      effects.sort((a, b) => title(a).localeCompare(title(b)));
+      const hay = new Map(
+        effects.map((e) => [
+          e.form_id,
+          Object.values(e).join(" ").toLowerCase(),
+        ]),
+      );
+      let page = 0,
+        selected = null,
+        filtered = [],
+        cmd = "";
+      const size = 20;
+      function el(tag, text, cls) {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+      }
+      function fill(id, key) {
+        for (const value of [
+          ...new Set(effects.map((e) => e[key]).filter(Boolean)),
+        ].sort()) {
+          const o = el("option", value);
+          o.value = value;
+          $(id).append(o);
+        }
+      }
+      fill("plugin", "source_plugin");
+      fill("casting", "casting_type");
+      fill("delivery", "delivery");
+      for (const [n, label] of [
+        [effects.length, "magic effects"],
+        [
+          new Set(enchantments.map((e) => e.enchantment_id)).size,
+          "enchantments",
+        ],
+        [refs.size, "referenced effects"],
+      ]) {
+        const span = el("span");
+        span.append(
+          el("b", n.toLocaleString()),
+          document.createTextNode(" " + label),
+        );
+        $("stats").append(span);
+      }
+      function search() {
+        const terms = $("search")
+            .value.trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .filter(Boolean),
+          mode = $("mode").value;
+        filtered = effects.filter((e) => {
+          const linked = refs.has(e.form_id.toUpperCase());
+          return (
+            terms.every((t) => hay.get(e.form_id).includes(t)) &&
+            (!$("plugin").value || e.source_plugin === $("plugin").value) &&
+            (!$("casting").value || e.casting_type === $("casting").value) &&
+            (!$("delivery").value || e.delivery === $("delivery").value) &&
+            (mode === "all" ||
+              (mode === "existing" && linked) ||
+              (mode === "experimental" && !linked) ||
+              (mode === "passive" &&
+                e.casting_type === "Constant Effect" &&
+                e.delivery === "Self") ||
+              (mode === "weapon" &&
+                e.casting_type === "Fire and Forget" &&
+                e.delivery === "Touch"))
+          );
+        });
+        page = 0;
+        render();
+      }
+      function render() {
+        $("count").textContent =
+          filtered.length.toLocaleString() + " matching effects";
+        $("results").replaceChildren();
+        for (const e of filtered.slice(page * size, (page + 1) * size)) {
+          const b = el("button", undefined, "result");
+          b.setAttribute("aria-current", String(selected === e));
+          b.append(
+            el("strong", title(e)),
+            el("div", e.form_id + " · " + e.source_plugin, "muted"),
+          );
+          b.addEventListener("click", () => {
+            show(e);
+            render();
+            if (innerWidth <= 800)
+              $("detail").scrollIntoView({ block: "start" });
+          });
+          $("results").append(b);
+        }
+        $("page").textContent =
+          `Page ${filtered.length ? page + 1 : 0} / ${Math.ceil(filtered.length / size)}`;
+        $("prev").disabled = page === 0;
+        $("next").disabled = (page + 1) * size >= filtered.length;
+      }
+      function show(e) {
+        selected = e;
+        const r = $("record");
+        r.replaceChildren(
+          el("h3", title(e)),
+          el("p", e.description || "No exported description."),
+        );
+        const dl = el("dl");
+        for (const [k, v] of [
+          ["Form ID", e.form_id],
+          ["Editor ID", e.editor_id],
+          ["Source plugin", e.source_plugin],
+          ["Winning plugin", e.winning_plugin],
+          ["Casting", e.casting_type],
+          ["Delivery", e.delivery],
+          ["Archetype", e.archetype || "Not exported"],
+        ]) {
+          dl.append(el("dt", k), el("dd", v || "—"));
+        }
+        r.append(dl);
+        const linked = refs.get(e.form_id.toUpperCase()) || [];
+        r.append(el("h3", `Enchantment references (${linked.length})`));
+        if (linked.length) {
+          const wrap = el("div", undefined, "scroll"),
+            t = el("table"),
+            head = el("tr");
+          for (const h of ["Enchantment / ID", "Magnitude", "Area", "Duration"])
+            head.append(el("th", h));
+          t.append(head);
+          for (const x of linked) {
+            const tr = el("tr");
+            for (const v of [
+              (x.name || x.editor_id) + " · " + x.enchantment_id,
+              x.magnitude,
+              x.area,
+              x.duration,
+            ])
+              tr.append(el("td", v));
+            t.append(tr);
+          }
+          wrap.append(t);
+          r.append(wrap);
+        } else
+          r.append(
+            el(
+              "p",
+              "No existing ENCH reference. Experimental effect.",
+              "notice",
+            ),
+          );
+        if (!$("first").value) $("first").value = e.form_id;
+        update();
+      }
+      function update() {
+        const norm = (id) =>
+          $(id).value.trim().replace(/^0x/i, "").toUpperCase();
+        const b = norm("base"),
+          a = norm("first"),
+          c = norm("second");
+        const valid = (x) => /^[0-9A-F]{8}$/.test(x);
+        cmd =
+          valid(b) &&
+          valid(a) &&
+          byId.has(a) &&
+          (!c || (valid(c) && byId.has(c)))
+            ? `playerenchantobject ${b} ${a}${c ? " " + c : ""}`
+            : "";
+        $("command").textContent =
+          cmd ||
+          "Enter an 8-digit base Form ID and valid exported effect ID(s).";
+        $("copy").disabled = $("bat").disabled = !cmd;
+        $("slot1").disabled = $("slot2").disabled = !selected;
+        $("status").textContent = "";
+      }
+      for (const id of ["search", "mode", "plugin", "casting", "delivery"])
+        $(id).addEventListener(id === "search" ? "input" : "change", search);
+      for (const id of ["base", "first", "second"])
+        $(id).addEventListener("input", update);
+      $("prev").onclick = () => {
+        page--;
+        render();
+      };
+      $("next").onclick = () => {
+        page++;
+        render();
+      };
+      $("slot1").onclick = () => {
+        if (selected) {
+          $("first").value = selected.form_id;
+          update();
+        }
+      };
+      $("slot2").onclick = () => {
+        if (selected) {
+          $("second").value = selected.form_id;
+          update();
+        }
+      };
+      $("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(cmd);
+          $("status").textContent = "Copied.";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents($("command"));
+          const s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(range);
+          $("status").textContent = "Command selected. Press Ctrl+C to copy.";
+        }
+      };
+      $("bat").onclick = () => {
+        const url = URL.createObjectURL(
+          new Blob([cmd + "\r\n"], { type: "text/plain" }),
+        );
+        const a = el("a");
+        a.href = url;
+        a.download = "codex_test.txt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $("status").textContent =
+          "Place codex_test.txt in the Skyrim game folder and run bat codex_test.";
+      };
+      search();
+      update();
+    </script>
+  </body>
+</html>
